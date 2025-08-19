@@ -5,13 +5,34 @@ import Profile from "./Profile";
 import "./App.css";
 
 function App() {
-  const { isAuthenticated, isLoading } = useAuth0();
+  const { isAuthenticated, isLoading, error } = useAuth0();
+
+  // Debug logging
+  console.log("Auth0 Debug Info:", {
+    isLoading,
+    isAuthenticated,
+    error: error?.message,
+    domain: import.meta.env.VITE_AUTH0_DOMAIN,
+    clientId: import.meta.env.VITE_AUTH0_CLIENT_ID
+  });
 
   if (isLoading) {
+    console.log("App is in loading state...");
     return (
       <div className="app-loading">
         <div className="loading-spinner"></div>
         <p>Loading...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    console.error("Auth0 Error:", error);
+    return (
+      <div className="app-error">
+        <h2>Authentication Error</h2>
+        <p>{error.message}</p>
+        <button onClick={() => window.location.reload()}>Reload Page</button>
       </div>
     );
   }
